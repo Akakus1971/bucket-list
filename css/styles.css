@@ -1,0 +1,562 @@
+/* =========================================================
+   커스텀 스타일 (Tailwind CSS 보완용)
+   - Tailwind CDN은 런타임에 <style>을 head 끝에 주입하므로
+     여기서는 ID/구조 기반 셀렉터로 특이도를 높여 덮어씁니다.
+   ========================================================= */
+
+/* ---------- 디자인 토큰 ---------- */
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --accent: #a855f7;
+    --pink: #ec4899;
+    --success: #10b981;
+    --danger: #ef4444;
+
+    --grad-brand: linear-gradient(135deg, var(--primary) 0%, var(--accent) 60%, var(--pink) 100%);
+    --grad-bg: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+
+    --card-bg: rgba(255, 255, 255, 0.88);
+    --card-solid: #ffffff;
+    --card-border: rgba(255, 255, 255, 0.6);
+    --text-main: #1f2937;
+    --text-sub: #6b7280;
+
+    --shadow-sm: 0 2px 6px rgba(31, 41, 55, 0.06), 0 1px 2px rgba(31, 41, 55, 0.04);
+    --shadow-md: 0 10px 30px -10px rgba(76, 29, 149, 0.25), 0 4px 10px rgba(31, 41, 55, 0.06);
+    --shadow-lg: 0 20px 40px -12px rgba(76, 29, 149, 0.35), 0 8px 16px rgba(31, 41, 55, 0.08);
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --t-fast: 0.18s;
+    --t-base: 0.28s;
+}
+
+/* ---------- 1. 배경 그라데이션 ---------- */
+body.bg-gray-50 {
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.18) 0, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(255, 255, 255, 0.12) 0, transparent 45%),
+        var(--grad-bg);
+    background-attachment: fixed;
+    padding-top: 48px;
+    padding-bottom: 64px;
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 헤더 */
+body > .container > header {
+    margin-bottom: 40px;
+}
+
+body > .container > header h1 {
+    color: #ffffff;
+    font-size: 2.75rem;
+    letter-spacing: -0.02em;
+    text-shadow: 0 4px 18px rgba(49, 46, 129, 0.35);
+    margin-bottom: 10px;
+}
+
+body > .container > header p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.05rem;
+}
+
+/* ---------- 2. 카드 스타일 ---------- */
+
+/* 통계 / 입력 / 필터 패널 (글래스모피즘) */
+.container > div.bg-white {
+    background: var(--card-bg);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 28px;
+    transition: box-shadow var(--t-base) var(--ease);
+}
+
+/* 통계 패널 */
+.container > div.bg-white:first-of-type {
+    padding: 28px 16px;
+}
+
+.container > div.bg-white:first-of-type > .flex > div {
+    flex: 1;
+    padding: 4px 8px;
+}
+
+.container > div.bg-white:first-of-type > .flex > div + div {
+    border-left: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+.container > div.bg-white:first-of-type .text-3xl {
+    font-size: 2.25rem;
+    line-height: 1.1;
+    margin-bottom: 6px;
+}
+
+.container > div.bg-white:first-of-type .text-sm {
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+/* 버킷 리스트 항목 간격 */
+#bucketListContainer > * + * {
+    margin-top: 14px;
+}
+
+/* 버킷 리스트 항목 카드 */
+#bucketListContainer .bucket-item {
+    position: relative;
+    overflow: hidden;
+    background: var(--card-solid);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px 20px 28px;
+    gap: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: var(--shadow-md);
+    animation: slideIn 0.35s var(--ease);
+    transition:
+        transform var(--t-base) var(--ease),
+        box-shadow var(--t-base) var(--ease),
+        background-color var(--t-base) var(--ease);
+}
+
+/* 왼쪽 그라데이션 액센트 바 */
+#bucketListContainer .bucket-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: var(--grad-brand);
+    transition: width var(--t-base) var(--ease);
+}
+
+#bucketListContainer .bucket-item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+#bucketListContainer .bucket-item:hover::before {
+    width: 7px;
+}
+
+/* 완료된 항목 */
+#bucketListContainer .bucket-item:has(.line-through) {
+    background: rgba(255, 255, 255, 0.78);
+}
+
+#bucketListContainer .bucket-item:has(.line-through)::before {
+    background: linear-gradient(180deg, #34d399, var(--success));
+}
+
+.bucket-item .line-through {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+/* 항목 제목 */
+#bucketListContainer .bucket-item .text-lg {
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+#bucketListContainer .bucket-item .text-xs {
+    margin-top: 6px;
+}
+
+/* 원형 체크박스 */
+#bucketListContainer .bucket-item > button:first-child {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    transition:
+        transform var(--t-fast) var(--ease),
+        border-color var(--t-fast) var(--ease),
+        box-shadow var(--t-fast) var(--ease);
+}
+
+#bucketListContainer .bucket-item > button:first-child:hover {
+    transform: scale(1.12);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+#bucketListContainer .bucket-item > button:first-child.bg-green-500 {
+    background: linear-gradient(135deg, #34d399, var(--success));
+    border-color: var(--success);
+    box-shadow: 0 4px 10px -2px rgba(16, 185, 129, 0.45);
+}
+
+/* 항목 번호 배지 */
+#bucketListContainer .bucket-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--grad-brand);
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 4px 10px -3px rgba(99, 102, 241, 0.55);
+}
+
+/* 빈 상태 */
+#emptyState {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px dashed rgba(255, 255, 255, 0.55);
+    border-radius: var(--radius-xl);
+    padding: 48px 24px;
+    animation: fadeIn 0.5s ease-in;
+}
+
+#emptyState p {
+    color: rgba(255, 255, 255, 0.92);
+}
+
+#emptyState p:first-child {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* ---------- 3. 버튼 & 입력 ---------- */
+
+/* 공통 버튼 전환 */
+button {
+    transition:
+        transform var(--t-fast) var(--ease),
+        box-shadow var(--t-fast) var(--ease),
+        background var(--t-fast) var(--ease),
+        color var(--t-fast) var(--ease),
+        filter var(--t-fast) var(--ease);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:focus-visible {
+    outline: 3px solid rgba(99, 102, 241, 0.55);
+    outline-offset: 2px;
+}
+
+/* 입력 폼 */
+#bucketForm {
+    gap: 12px;
+}
+
+#bucketForm input,
+#editForm input {
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid #e5e7eb;
+    background: #ffffff;
+    font-size: 1rem;
+    transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+
+#bucketForm input:focus,
+#editForm input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18);
+    --tw-ring-shadow: 0 0 #0000;
+}
+
+/* 추가 버튼 */
+#bucketForm button[type="submit"] {
+    background: var(--grad-brand);
+    border-radius: var(--radius-md);
+    padding: 14px 28px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    box-shadow: 0 6px 16px -4px rgba(99, 102, 241, 0.55);
+}
+
+#bucketForm button[type="submit"]:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 12px 24px -6px rgba(168, 85, 247, 0.6);
+}
+
+#bucketForm button[type="submit"]:active {
+    transform: translateY(0) scale(0.97);
+}
+
+/* 필터 패널 & 버튼 (pill) */
+.container > div.bg-white:has(.filter-btn) {
+    padding: 14px;
+}
+
+.container .filter-btn {
+    background-color: rgba(99, 102, 241, 0.08);
+    color: var(--text-sub);
+    border-radius: 999px;
+    padding: 10px 24px;
+}
+
+.container .filter-btn:hover {
+    background-color: rgba(99, 102, 241, 0.16);
+    color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.container .filter-btn.active {
+    background: var(--grad-brand);
+    color: #ffffff;
+    box-shadow: 0 6px 14px -4px rgba(99, 102, 241, 0.55);
+}
+
+.container .filter-btn.active:hover {
+    color: #ffffff;
+    filter: brightness(1.06);
+}
+
+/* 항목 수정 / 삭제 버튼 */
+#bucketListContainer .bucket-item > div:last-child {
+    gap: 8px;
+}
+
+#bucketListContainer .bucket-item > div:last-child > button {
+    border-radius: var(--radius-sm);
+    padding: 7px 14px;
+    font-weight: 600;
+}
+
+#bucketListContainer .bucket-item > div:last-child > button:first-child:hover {
+    background-color: var(--primary);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px -4px rgba(99, 102, 241, 0.6);
+}
+
+#bucketListContainer .bucket-item > div:last-child > button:last-child:hover {
+    background-color: var(--danger);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px -4px rgba(239, 68, 68, 0.6);
+}
+
+/* ---------- 모달 ---------- */
+#editModal {
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.2s ease-in;
+}
+
+#editModal > div {
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    box-shadow: var(--shadow-lg);
+    animation: scaleIn 0.25s var(--ease);
+}
+
+#editModal h3 {
+    margin-bottom: 20px;
+    color: var(--text-main);
+}
+
+#editForm input {
+    margin-bottom: 20px;
+}
+
+#editForm .flex {
+    gap: 10px;
+}
+
+#editForm button {
+    border-radius: var(--radius-md);
+    padding: 10px 20px;
+    font-weight: 600;
+}
+
+#cancelEdit:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+#editForm button[type="submit"] {
+    background: var(--grad-brand);
+    box-shadow: 0 6px 14px -4px rgba(99, 102, 241, 0.55);
+}
+
+#editForm button[type="submit"]:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 10px 20px -6px rgba(168, 85, 247, 0.6);
+}
+
+/* ---------- 애니메이션 ---------- */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 통계 숫자 */
+#totalCount, #completedCount, #progressCount, #completionRate {
+    transition: all 0.3s ease;
+}
+
+/* ---------- 스크롤바 (Chrome, Safari) ---------- */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.7);
+    background-clip: padding-box;
+}
+
+/* ---------- 모바일 반응형 ---------- */
+@media (max-width: 640px) {
+    body.bg-gray-50 {
+        padding-top: 32px;
+        padding-bottom: 40px;
+    }
+
+    body > .container > header {
+        margin-bottom: 28px;
+    }
+
+    body > .container > header h1 {
+        font-size: 2rem;
+    }
+
+    .container > div.bg-white {
+        margin-bottom: 20px;
+        border-radius: var(--radius-lg);
+    }
+
+    .container > div.bg-white:first-of-type {
+        padding: 20px 8px;
+    }
+
+    .container > div.bg-white:first-of-type .text-3xl {
+        font-size: 1.75rem;
+    }
+
+    #bucketListContainer .bucket-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 18px 18px 22px;
+    }
+
+    #bucketListContainer .bucket-item > div:last-child {
+        width: 100%;
+        justify-content: flex-end;
+        margin-top: 4px;
+    }
+
+    .container .filter-btn {
+        font-size: 0.875rem;
+        padding: 8px 16px;
+    }
+
+    #bucketForm button[type="submit"] {
+        padding: 14px 20px;
+    }
+}
+
+/* ---------- 다크 모드 ---------- */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --grad-bg: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
+        --card-bg: rgba(30, 27, 75, 0.72);
+        --card-solid: rgba(39, 35, 92, 0.92);
+        --card-border: rgba(255, 255, 255, 0.08);
+        --text-main: #f3f4f6;
+        --text-sub: #c7d2fe;
+    }
+
+    #bucketListContainer .bucket-item {
+        border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    #bucketListContainer .bucket-item:has(.line-through) {
+        background: rgba(39, 35, 92, 0.6);
+    }
+
+    .container .text-gray-800,
+    #editModal .text-gray-800,
+    #editModal h3 {
+        color: #f3f4f6;
+    }
+
+    .container .text-gray-600 {
+        color: #c7d2fe;
+    }
+
+    #editModal > div.bg-white {
+        background: #27235c;
+    }
+
+    #bucketForm input,
+    #editForm input {
+        background: rgba(15, 13, 46, 0.6);
+        border-color: rgba(255, 255, 255, 0.12);
+        color: #f3f4f6;
+    }
+
+    #bucketListContainer .bucket-item > button:first-child.bg-white {
+        background: transparent;
+        border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .container .filter-btn {
+        background-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .container .filter-btn:hover {
+        background-color: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+    }
+
+    #cancelEdit {
+        background: rgba(255, 255, 255, 0.1);
+        color: #f3f4f6;
+    }
+}
